@@ -1,0 +1,7 @@
+# Proposal PDF and HTML (build.sh)
+reportlab>=4.0
+pillow>=10.0
+# Only for regenerating the 3D model data from satellite sources (src/figures/twin_*.py)
+# rasterio>=1.4
+# numpy>=1.26
+# matplotlib>=3.8

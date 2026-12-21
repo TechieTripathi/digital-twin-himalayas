@@ -1,0 +1,9 @@
+// Deploy site/ as static assets on Cloudflare Workers:  npx wrangler deploy
+// (For Cloudflare Pages instead, connect the GitHub repository with no build command and "site" as the output directory.)
+{
+  "name": "digital-twin-himalayas",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site"
+  }
+}

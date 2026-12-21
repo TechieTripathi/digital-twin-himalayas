@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Twin of the Himalayas — Phase-1 pilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#0b1320;overflow:hidden;font-family:'Public Sans',Arial,sans-serif}
+#stage{position:fixed;left:0;right:0;top:0;bottom:56px;overflow:hidden}
+body.fs #stage{bottom:0}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck>section{position:absolute;left:0;top:0;width:1920px;height:1080px;visibility:hidden;overflow:hidden}
+#deck>section.on{visibility:visible}
+#deck aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#14243a;color:#eef3f7;font-size:15px}
+body.fs #bar{display:none}
+#bar button,#bar a{font:600 14px 'Public Sans',Arial,sans-serif;color:#eef3f7;background:#22385a;border:1px solid #3a5778;border-radius:5px;height:40px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#bar button[aria-pressed=true]{background:#1d6f7a;border-color:#6cc3cc}
+#bar button:focus-visible,#bar a:focus-visible{outline:3px solid #9fd6db;outline-offset:2px}
+#count{min-width:70px;text-align:center}
+#bar .gap{flex:1}
+#notes{position:fixed;left:0;right:0;bottom:56px;max-height:32vh;overflow:auto;background:#0e1a2b;color:#e6edf3;border-top:2px solid #1d6f7a;padding:16px 22px;font-size:18px;line-height:1.55}
+#notes[hidden]{display:none}
+@media(max-width:600px){#bar .wide{display:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-live="polite"><div id="deck">
+<section id="cover" class="dark cover" data-transition="fade">
+<img class="cover-img" src="img/cover_peaks.jpg" alt="Snow-covered Bhagirathi peaks rising above a dark valley in hazy light">
+<p class="eyebrow">Proposal to the Government of Uttarakhand</p>
+<h1>Digital Twin of the Himalayas</h1>
+<p class="cover-sub">A Climate Governor</p>
+<p class="body">An AI-powered climate intelligence platform for Uttarakhand, starting with a focused Phase-1 pilot.</p>
+<div class="spacer"></div>
+<div class="facts">
+<div><p class="fact-k">Pilot basin</p><p class="fact-v">Gangotri–Bhagirathi</p></div>
+<div><p class="fact-k">Duration</p><p class="fact-v">6 months</p></div>
+<div><p class="fact-k">Budget</p><p class="fact-v">₹9.8 lakh</p></div>
+</div>
+<p class="byline">Proposed by [Name of proposing organisation] · [Month Year]</p>
+<p class="credit-dark">Bhagirathi peaks. Photo: schwiki, CC BY-SA 4.0</p>
+<aside>Good morning. We are here to propose a small, practical first step: a six-month pilot that builds a digital model of one Himalayan river basin, the Gangotri–Bhagirathi, for 9.8 lakh rupees. In the next ten minutes I will show why it matters, what we will build, what it costs and exactly what we are asking for.</aside>
+</section>
+<section id="evidence" data-transition="fade">
+<p class="eyebrow">Why it matters</p>
+<h2>The Himalaya is changing faster than before</h2>
+<div class="stats">
+<div class="stat">
+<p class="num">65%</p>
+<p class="label">faster glacier loss in 2011–2020 than in the decade before</p>
+<p class="scope">Hindu Kush Himalaya (regional) · ICIMOD, 2023</p>
+</div>
+<div class="stat">
+<p class="num">+8.1%</p>
+<p class="label">growth in the area of glacier lakes in Uttarakhand, 2013–2023</p>
+<p class="scope">Uttarakhand · J. Geol. Soc. India, 2025</p>
+</div>
+<div class="stat">
+<p class="num">1.3–1.6 °C</p>
+<p class="label">further warming projected for Uttarakhand by mid-century</p>
+<p class="scope">Uttarakhand · World Bank, 2023</p>
+</div>
+</div>
+<img class="photo-band" src="img/gaumukh.jpg" alt="The ice face of Gaumukh, the snout of Gangotri Glacier, with the Bhagirathi River flowing out over boulders">
+<p class="foot">Gaumukh, snout of Gangotri Glacier. Photo: ShekharRawat07, CC BY-SA 4.0, Wikimedia Commons.</p>
+<div class="pg"></div>
+<aside>Three published numbers frame the problem. Across the Hindu Kush Himalaya, glaciers lost ice about 65 percent faster in the last decade than in the one before. In Uttarakhand itself, the total area of glacier lakes grew by about 8 percent between 2013 and 2023. And regional climate models project a further 1.3 to 1.6 degrees of warming in Uttarakhand by the middle of the century. The photograph is Gaumukh, where the Bhagirathi River leaves Gangotri Glacier: this is the place our pilot will study.</aside>
+</section>
+<section id="problem" class="tint" data-transition="fade">
+<p class="eyebrow">The problem</p>
+<h2>The information exists, but it is scattered</h2>
+<div class="cards">
+<div class="card">
+<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+<h3>Connected systems, separate data</h3>
+<p class="card-text">Glaciers, snow, rainfall and rivers affect each other, but their data sit with different agencies, in different formats.</p>
+</div>
+<div class="card">
+<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<h3>No single basin view</h3>
+<p class="card-text">Officials cannot see, in one place, how a glacier, its climate and the river below have changed together.</p>
+</div>
+<div class="card">
+<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+<h3>No way to ask “what if?”</h3>
+<p class="card-text">There are few tools to explore how warming may change the snow and ice melt that feeds the rivers.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>The difficulty is not a lack of data. Satellite archives, climate records and river gauges all exist. The difficulty is that they are held by different agencies, at different scales, and are rarely looked at together. That makes it hard to answer simple planning questions, such as how the glacier, the climate and the river in one basin have changed over the same twenty years, or what a further degree of warming could mean for melt water.</aside>
+</section>
+<section id="idea" data-transition="fade">
+<p class="eyebrow">What we propose</p>
+<h2>One digital model of one river basin</h2>
+<div class="flow roomy">
+<div class="step">
+<p class="step-n">01</p>
+<p class="step-title">Observe</p>
+<p class="step-text">Satellite images, climate records, river data and a few field sensors in one place.</p>
+</div>
+<svg class="arrow" viewBox="0 0 64 28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14H56"/><path d="M46 5l10 9-10 9"/></svg>
+<div class="step">
+<p class="step-n">02</p>
+<p class="step-title">Analyse</p>
+<p class="step-text">AI and established scientific methods map glaciers, snow and climate trends.</p>
+</div>
+<svg class="arrow" viewBox="0 0 64 28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14H56"/><path d="M46 5l10 9-10 9"/></svg>
+<div class="step">
+<p class="step-n">03</p>
+<p class="step-title">Simulate</p>
+<p class="step-text">A validated melt model tests what warming could do to the basin.</p>
+</div>
+<svg class="arrow" viewBox="0 0 64 28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14H56"/><path d="M46 5l10 9-10 9"/></svg>
+<div class="step key">
+<p class="step-n">04</p>
+<p class="step-title">Support decisions</p>
+<p class="step-text">Maps, indicators and reports for departments, with the accuracy of every result stated.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="body">A digital twin is more than a dashboard: it keeps an updated model of the real basin, links observations to science, and can test “what if?”.</p>
+<div class="pg"></div>
+<aside>Our proposal is a digital twin of one basin. It does four things. It brings the observations together. It analyses them with AI and with established scientific methods. It uses a validated model to test what warming could do. And it presents all of this to departments as maps, indicators and reports, each with a clear statement of how accurate it is. The name Climate Governor means a tool that helps government decisions on climate; it does not control the climate.</aside>
+</section>
+<section id="twin" data-transition="fade">
+<p class="eyebrow">A first look</p>
+<h2>Gangotri Glacier as a digital model</h2>
+<div class="twin-wrap">
+<div class="twin-fig">
+<img class="twin-img" src="img/twin_3d.png" alt="3D view of Gangotri Glacier and the surrounding peaks, made from a Sentinel-2 satellite image draped over Copernicus elevation data">
+<svg class="pin-line" style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1" aria-hidden="true"><line x1="500" y1="29" x2="437" y2="76" stroke="currentColor" stroke-width="3"/><circle cx="437" cy="76" r="7" fill="currentColor"/></svg>
+<svg class="pin-line" style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1" aria-hidden="true"><line x1="340" y1="221" x2="377" y2="248" stroke="currentColor" stroke-width="3"/><circle cx="377" cy="248" r="7" fill="currentColor"/></svg>
+<p class="pin" style="left:500px; top:8px;">Gaumukh (snout)</p>
+<p class="pin" style="left:80px; top:200px;">Gangotri Glacier</p>
+</div>
+<div class="twin-facts">
+<div>
+<h3>Real satellite image</h3>
+<p class="fact-text">Sentinel-2, taken on 21 November 2024, after the monsoon.</p>
+</div>
+<div>
+<h3>Real terrain</h3>
+<p class="fact-text">Copernicus 30 m elevation model, from about 3,300 m to 7,070 m.</p>
+</div>
+<div>
+<h3>Free, open data</h3>
+<p class="fact-text">Built only from free data, the same sources the pilot will use, before any funding.</p>
+</div>
+</div>
+</div>
+<p class="foot">Contains modified Copernicus Sentinel data (2024) and Copernicus DEM GLO-30 (ESA / EU). Height exaggerated 1.6×.</p>
+<div class="pg"></div>
+<aside>This is not an illustration. It is a three-dimensional view of the actual Gangotri Glacier, which we built from a Sentinel-2 satellite image taken on 21 November 2024, draped over the Copernicus 30-metre elevation model. You can see the glacier's long tongue ending at Gaumukh, where the Bhagirathi begins. Everything here comes from free, open data, the same sources the pilot will use. The pilot will add glacier outlines, snow-cover history, climate records and river data on top of this base, so officials can explore the basin in one place.</aside>
+</section>
+<section id="48fcc4e9" class="dark live" data-transition="fade">
+<p class="eyebrow">Live model</p>
+<h2>Turn the glacier yourself</h2>
+<div class="live-box"><iframe data-src="../3d.html" title="Interactive 3D model of Gangotri Glacier" style="width:100%;height:100%;border:0;border-radius:12px;background:#14243a"></iframe></div>
+<aside>This is the same glacier, but live. Drag to turn and tilt it, scroll to zoom in. Press "Elevation bands" to colour the basin in the 500-metre zones the melt model works in: each scenario warms these bands and asks how much snow and ice each one loses. "Look up the glacier" flies from Gaumukh, where the Bhagirathi starts, up the main trunk. The height slider exaggerates the relief so the valleys read clearly. Everything is drawn from the same free satellite and elevation data as the previous slide; the pilot will add glacier outlines, snow-cover history, climate and river records on top.</aside>
+</section>
+<section id="pilot" data-transition="fade">
+<p class="eyebrow">The pilot</p>
+<h2>Gangotri–Bhagirathi Basin, Uttarkashi</h2>
+<div class="pilot-wrap">
+<div class="pilot-left">
+<p class="body">Glacier, snow, river and settlements in one connected system, with existing field research to check our results.</p>
+<div class="grid2">
+<div class="comp">
+<h3>1 · Glacier and snow</h3>
+<p class="comp-text">Glacier outlines and snow-cover maps from 2000 to 2025.</p>
+</div>
+<div class="comp">
+<h3>2 · Climate</h3>
+<p class="comp-text">Temperature and rainfall trends by elevation, 1981–2025.</p>
+</div>
+<div class="comp">
+<h3>3 · River and water</h3>
+<p class="comp-text">Available river records plus three to four field sensors.</p>
+</div>
+<div class="comp">
+<h3>4 · Digital twin</h3>
+<p class="comp-text">An interactive map dashboard with warming scenarios.</p>
+</div>
+</div>
+</div>
+<div class="pilot-photo-col">
+<img class="pilot-photo" src="img/bhojbasa.jpg" alt="Bhojbasa camp buildings in the upper Bhagirathi valley, with snow peaks and clouds beyond">
+<p class="caption">Bhojbasa, upper Bhagirathi valley. Photo: ShekharRawat07, CC BY-SA 4.0, Wikimedia Commons.</p>
+</div>
+</div>
+<div class="pg"></div>
+<aside>We propose to start in one basin, the upper Bhagirathi in Uttarkashi district. It contains Gangotri Glacier, the source of the Bhagirathi, together with snow-fed tributaries, glacier lakes and settlements such as the Bhojbasa camp in the photograph, so the whole chain from ice to river can be studied together. Candidate monitoring sites, to be confirmed in Month 1, are Gangotri Glacier and its tributaries, Dokriani Glacier in the Din Gad catchment, the Bhagirathi River and nearby glacier lakes. The pilot has four parts: glacier and snow mapping, climate trends, river and water data, and the digital twin dashboard that ties them together.</aside>
+</section>
+<section id="scenarios" class="tint" data-transition="fade">
+<p class="eyebrow">Climate scenarios</p>
+<h2>Asking “what if the basin warms?”</h2>
+<div class="scen-wrap">
+<div class="map-col">
+<img class="map-img" src="img/twin_bands.jpg" alt="Satellite map of the Gangotri Glacier area with coloured 500-metre elevation bands from 3,500 to 7,000 metres">
+<div class="legend-bar"></div>
+<div class="legend-row"><p class="caption">3,500 m</p><p class="caption">Elevation bands, 500 m each</p><p class="caption">7,000 m</p></div>
+</div>
+<div class="text-col">
+<div>
+<h3>Inputs</h3>
+<p class="body">Nine scenarios: temperature +1.0, +1.5 or +2.0&nbsp;°C, combined with rainfall −10%, no change or +10%.</p>
+</div>
+<div>
+<h3>Model</h3>
+<p class="body">A degree-day melt model runs for each elevation band on the map, calibrated on observed snow cover and river records.</p>
+</div>
+<div>
+<h3>Outputs</h3>
+<p class="body">How long snow lasts, and when and how much melt reaches the river, with uncertainty ranges. “What if” answers, not forecasts.</p>
+</div>
+</div>
+</div>
+<p class="foot">Map: Copernicus Sentinel-2 image (21 Nov 2024) with elevation bands from Copernicus DEM GLO-30.</p>
+<div class="pg"></div>
+<aside>The part that makes this a digital twin rather than a map is scenario testing. The map shows the real basin divided into 500-metre elevation bands, which are the units our melt model works in. We use a degree-day melt model, a standard method in Himalayan glacier studies, and calibrate it against observed snow cover and river records. Then we run nine combinations of warming and rainfall change and show how the snow season and the melt reaching the river could change, always with a range of uncertainty. These are what-if answers to support planning, not predictions.</aside>
+</section>
+<section id="how" data-transition="fade">
+<p class="eyebrow">How it works</p>
+<h2>From raw data to decisions, with checks built in</h2>
+<div class="spacer"></div>
+<div class="flow">
+<div class="step">
+<p class="step-n">01</p>
+<p class="step-title">Collect</p>
+<p class="step-text">Satellite, climate, river and GIS data; field sensors.</p>
+</div>
+<svg class="arrow" viewBox="0 0 64 28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14H56"/><path d="M46 5l10 9-10 9"/></svg>
+<div class="step key">
+<p class="step-n">02</p>
+<p class="step-title">Check</p>
+<p class="step-text">Quality checks, sources, licences and one common map grid.</p>
+</div>
+<svg class="arrow" viewBox="0 0 64 28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14H56"/><path d="M46 5l10 9-10 9"/></svg>
+<div class="step">
+<p class="step-n">03</p>
+<p class="step-title">Analyse</p>
+<p class="step-text">AI mapping, climate statistics and the melt model.</p>
+</div>
+<svg class="arrow" viewBox="0 0 64 28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14H56"/><path d="M46 5l10 9-10 9"/></svg>
+<div class="step key">
+<p class="step-n">04</p>
+<p class="step-title">Validate</p>
+<p class="step-text">Accuracy against field and reference data; expert review.</p>
+</div>
+<svg class="arrow" viewBox="0 0 64 28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14H56"/><path d="M46 5l10 9-10 9"/></svg>
+<div class="step">
+<p class="step-n">05</p>
+<p class="step-title">Share</p>
+<p class="step-text">Dashboard, reports and secure access for departments.</p>
+</div>
+</div>
+<p class="loop">Feedback loop: new observations update the data and the models are checked again.</p>
+<div class="spacer"></div>
+<p class="body">Shaded steps (Check and Validate) make every result traceable and state how accurate it is.</p>
+<div class="pg"></div>
+<aside>Technically the platform follows five steps. We collect data, check its quality and record where it came from, analyse it, validate the results against field and reference data with expert review, and share them through a secure dashboard. Two of these steps, checking and validating, exist only to make results trustworthy: every number on the dashboard will show its source, date, method and accuracy. As new observations arrive, the data are updated and the models are checked again. All software is open source, so there are no licence fees.</aside>
+</section>
+<section id="timeline" data-transition="fade">
+<p class="eyebrow">Plan</p>
+<h2>Six months, with a working demonstration by Month 3</h2>
+<div class="months">
+<div class="month">
+<p class="m">Month 1</p>
+<p class="what">Pilot boundary, data plan and data-access requests.</p>
+</div>
+<div class="month">
+<p class="m">Month 2</p>
+<p class="what">Dataset register complete; core data acquired.</p>
+</div>
+<div class="month key">
+<p class="m">Month 3</p>
+<p class="tag">Demonstration</p>
+<p class="what">First working demo: one glacier’s change, one climate trend, one river layer.</p>
+</div>
+<div class="month">
+<p class="m">Month 4</p>
+<p class="what">Glacier, snow and climate results, with accuracy checked.</p>
+</div>
+<div class="month">
+<p class="m">Month 5</p>
+<p class="what">Full prototype with scenarios; field sensor data added.</p>
+</div>
+<div class="month key">
+<p class="m">Month 6</p>
+<p class="tag">Handover</p>
+<p class="what">Validation report, staff training, handover and final report.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="body">Review meetings with the nodal department at Month 3 and Month 6. High-altitude field work is planned for the May–October season.</p>
+<div class="pg"></div>
+<aside>The pilot runs for six months. The first two months set up the data. By the end of Month 3 we will show the nodal department a first working demonstration, so the Government sees real results halfway through. Months 4 and 5 complete the analyses and the scenario module. Month 6 is for validation, staff training and handing over all code, data and documentation, with a costed plan for Phase 2. Field work at high altitude is only possible from about May to October, so sensor installation will be timed to that season.</aside>
+</section>
+<section id="budget" class="tint" data-transition="fade">
+<p class="eyebrow">Cost</p>
+<h2>₹9.8 lakh, spent mainly on people and field work</h2>
+<div class="bars">
+<div class="bar-row"><p class="bar-label">Project staff (2, under the PI)</p><div class="bar" style="width:640px"></div><p class="bar-amt">₹3,60,000</p></div>
+<div class="bar-row"><p class="bar-label">Field instruments</p><div class="bar" style="width:249px"></div><p class="bar-amt">₹1,40,000</p></div>
+<div class="bar-row"><p class="bar-label">Computing and cloud</p><div class="bar" style="width:213px"></div><p class="bar-amt">₹1,20,000</p></div>
+<div class="bar-row"><p class="bar-label">Field travel and validation</p><div class="bar" style="width:196px"></div><p class="bar-amt">₹1,10,000</p></div>
+<div class="bar-row"><p class="bar-label">Data and software</p><div class="bar" style="width:107px"></div><p class="bar-amt">₹60,000</p></div>
+<div class="bar-row"><p class="bar-label">Expert review and workshop</p><div class="bar" style="width:107px"></div><p class="bar-amt">₹60,000</p></div>
+<div class="bar-row"><p class="bar-label">Contingency</p><div class="bar" style="width:89px"></div><p class="bar-amt">₹50,000</p></div>
+<div class="bar-row"><p class="bar-label">Training and documentation</p><div class="bar" style="width:71px"></div><p class="bar-amt">₹40,000</p></div>
+<div class="bar-row"><p class="bar-label">Institutional overhead</p><div class="bar" style="width:71px"></div><p class="bar-amt">₹40,000</p></div>
+</div>
+<div class="total">
+<p class="total-label">Total</p>
+<p class="total-amt">₹9,80,000</p>
+<p class="total-note">Satellite imagery and most climate data are free, so no money is spent on buying data.</p>
+</div>
+<div class="pg"></div>
+<aside>We are asking for 9.8 lakh rupees. The largest item, 3.6 lakh, pays two project staff for six months, recruited and supervised by the Principal Investigator. Field instruments, travel and validation together take about a quarter of the budget, because results must be checked on the ground. Computing, data, expert review, training, contingency and overhead make up the rest. Because satellite imagery and most climate data are free, nothing is spent on buying data. These are planning estimates; the detailed basis for each line is in the written proposal.</aside>
+</section>
+<section id="scope" data-transition="fade">
+<p class="eyebrow">Clear limits</p>
+<h2>What the pilot will and will not do</h2>
+<div class="cards">
+<div class="card">
+<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+<h3>The pilot will</h3>
+<ul class="list">
+<li>Map glacier and snow change since 2000</li>
+<li>Show climate trends by elevation</li>
+<li>Bring river records into one platform</li>
+<li>Test warming scenarios, with uncertainty</li>
+<li>State the accuracy of every result</li>
+<li>Hand over code, data and staff training</li>
+</ul>
+</div>
+<div class="card">
+<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+<h3>The pilot will not</h3>
+<ul class="list">
+<li>Issue disaster, flood or landslide warnings</li>
+<li>Replace the work of IMD, CWC or USDMA</li>
+<li>Measure glacier mass loss directly</li>
+<li>Cover the whole state in Phase 1</li>
+</ul>
+</div>
+</div>
+<div class="pg"></div>
+<aside>We want to be precise about what this pilot is. It will map change, show trends, bring river records together, test warming scenarios and state the accuracy of every result, and it will hand everything over to the Government. It will not issue warnings, it does not replace IMD, the Central Water Commission or the State Disaster Management Authority, it does not measure glacier mass loss directly, and it does not cover the whole state. Those can come in later phases if the pilot succeeds.</aside>
+</section>
+<section id="ask" class="dark" data-transition="fade">
+<p class="eyebrow">Our request</p>
+<h2>Approve a six-month, ₹9.8 lakh pilot</h2>
+<ol class="list">
+<li>Approval in principle for the pilot in the Gangotri–Bhagirathi Basin</li>
+<li>Sanction of ₹9,80,000, subject to government procedures</li>
+<li>A nodal department and officer for coordination and review</li>
+<li>Letters for data access from USAC, CWC, IMD and other agencies</li>
+<li>Permission for field visits and small sensors, including in Gangotri National Park</li>
+</ol>
+<div class="spacer"></div>
+<p class="byline">PI: [Name, designation] · Co-PI: [Name, designation] · [Name of proposing organisation]</p>
+<div class="pg"></div>
+<aside>To summarise our request: we ask for approval in principle and a sanction of 9.8 lakh rupees for a six-month pilot; a nodal department and officer to work with; letters that help us access data from USAC, the Central Water Commission, IMD and others; and permission for field visits and a few small sensors, including inside Gangotri National Park. In return, the Government will see a working demonstration at Month 3 and receive a validated platform, trained staff and a costed plan for Phase 2 at Month 6. Thank you. We welcome your questions.</aside>
+</section>
+</div></div>
+<div id="notes" hidden></div>
+<div id="bar">
+<button id="prev" aria-label="Previous slide">Previous</button>
+<span id="count"></span>
+<button id="next" aria-label="Next slide">Next</button>
+<span class="gap"></span>
+<button id="notesBtn" aria-pressed="false">Notes</button>
+<button id="fsBtn" class="wide">Full screen</button>
+<a href="../" class="wide">Proposal</a>
+</div>
+<script>
+{
+  const deck = document.getElementById("deck"), stage = document.getElementById("stage");
+  const S = [...deck.children], notes = document.getElementById("notes"), count = document.getElementById("count");
+  let i = 0;
+  const fit = () => {
+    const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(w / 1920, h / 1080);
+    deck.style.transform = `translate(${(w - 1920 * k) / 2}px, ${(h - 1080 * k) / 2}px) scale(${k})`;
+  };
+  const show = n => {
+    i = Math.max(0, Math.min(S.length - 1, n));
+    S.forEach((s, k) => s.classList.toggle("on", k === i));
+    const f = S[i].querySelector("iframe[data-src]");
+    if (f && !f.src) f.src = f.dataset.src;
+    S.forEach((s, k) => s.querySelectorAll("iframe[src]").forEach(fr =>
+      fr.contentWindow?.postMessage({ twin: k === i ? "play" : "pause" }, "*")));
+    count.textContent = (i + 1) + " / " + S.length;
+    const a = S[i].querySelector("aside");
+    notes.textContent = a ? a.textContent.trim() : "No notes for this slide.";
+    history.replaceState(null, "", "#slide-" + (i + 1));
+  };
+  const fromHash = () => { const m = location.hash.match(/^#slide-(\d+)$/); return m ? +m[1] - 1 : 0; };
+  document.getElementById("prev").onclick = () => show(i - 1);
+  document.getElementById("next").onclick = () => show(i + 1);
+  const nb = document.getElementById("notesBtn");
+  const toggleNotes = () => { notes.hidden = !notes.hidden; nb.setAttribute("aria-pressed", !notes.hidden); };
+  nb.onclick = toggleNotes;
+  const fs = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  document.getElementById("fsBtn").onclick = fs;
+  document.addEventListener("fullscreenchange", () => { document.body.classList.toggle("fs", !!document.fullscreenElement); fit(); });
+  addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input,textarea,select")) return;
+    const k = e.key;
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(k)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(k)) { e.preventDefault(); show(i - 1); }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(S.length - 1);
+    else if (k === "n" || k === "N") toggleNotes();
+    else if (k === "f" || k === "F") fs();
+  });
+  let x0 = null;
+  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+  });
+  addEventListener("hashchange", () => show(fromHash()));
+  const ro = new ResizeObserver(fit); ro.observe(stage);
+  fit(); show(fromHash());
+}
+</script>
+</body>
+</html>

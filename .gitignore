@@ -1,0 +1,6 @@
+build/
+src/node_modules/
+__pycache__/
+*.pyc
+.wrangler/
+.DS_Store

@@ -1,0 +1,8 @@
+{
+  "name": "digital-twin-himalayas-build",
+  "private": true,
+  "description": "Builds the Word version of the proposal (build_docx.js).",
+  "dependencies": {
+    "docx": "9.19.0"
+  }
+}

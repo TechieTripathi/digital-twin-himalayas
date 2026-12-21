@@ -1,0 +1,10 @@
+# Cloudflare Pages / Workers static assets: cache rules
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.jpg
+  Cache-Control: public, max-age=86400
+/*.json
+  Cache-Control: public, max-age=3600
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

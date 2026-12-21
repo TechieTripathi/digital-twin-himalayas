@@ -1,0 +1,76 @@
+{
+ "scene": "S2B_44RLV_20241121_0_L2A",
+ "date": "2024-11-21",
+ "rows": 320,
+ "cols": 365,
+ "width_m": 29111.143043651886,
+ "height_m": 25962.6921412726,
+ "elev_min": 3324.16064453125,
+ "elev_max": 7069.513671875,
+ "bbox": [
+  79.03,
+  30.72,
+  79.33,
+  30.95
+ ],
+ "legend": [
+  {
+   "from": 3500,
+   "to": 4000,
+   "color": "#c6e9b4"
+  },
+  {
+   "from": 4000,
+   "to": 4500,
+   "color": "#85cfba"
+  },
+  {
+   "from": 4500,
+   "to": 5000,
+   "color": "#4ab9c3"
+  },
+  {
+   "from": 5000,
+   "to": 5500,
+   "color": "#2498c1"
+  },
+  {
+   "from": 5500,
+   "to": 6000,
+   "color": "#216bae"
+  },
+  {
+   "from": 6000,
+   "to": 6500,
+   "color": "#24419a"
+  },
+  {
+   "from": 6500,
+   "to": 7000,
+   "color": "#13266f"
+  }
+ ],
+ "labels": [
+  {
+   "id": "gaumukh",
+   "name": "Gaumukh",
+   "note": "snout of Gangotri Glacier, source of the Bhagirathi",
+   "u": 0.18453043384824674,
+   "v": 0.10581378434003455
+  },
+  {
+   "id": "trunk",
+   "name": "Gangotri Glacier",
+   "note": "main glacier trunk",
+   "u": 0.3287671232876712,
+   "v": 0.5078125
+  },
+  {
+   "id": "high",
+   "name": "7,070 m",
+   "note": "highest point in this view",
+   "u": 0.8506849315068493,
+   "v": 0.8671875
+  }
+ ]
+}

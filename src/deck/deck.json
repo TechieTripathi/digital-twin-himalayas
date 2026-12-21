@@ -1,0 +1,61 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "cover",
+  "createdOnFiles": {
+    "at": "2026-12-21T19:10:43Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "eb-garamond": {
+      "family": "EB Garamond",
+      "href": "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap"
+    },
+    "public-sans": {
+      "family": "Public Sans",
+      "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "evidence",
+    "problem",
+    "idea",
+    "twin",
+    "48fcc4e9",
+    "pilot",
+    "scenarios",
+    "how",
+    "timeline",
+    "budget",
+    "scope",
+    "ask"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Why it matters: the Himalaya is changing and the information is scattered.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "What we propose: one digital model of one river basin.",
+      "start": "idea"
+    },
+    "s3": {
+      "description": "Plan and cost: six months and ₹9.8 lakh.",
+      "start": "timeline"
+    },
+    "s4": {
+      "description": "Decision: clear limits and the request to Government.",
+      "start": "scope"
+    }
+  },
+  "title": "Digital Twin of the Himalayas — Phase-1 pilot"
+}
