@@ -23,22 +23,29 @@ pdfmetrics.registerFont(TTFont("Serif-I", FD + "Tinos-Italic.ttf"))
 pdfmetrics.registerFont(TTFont("Serif-BI", FD + "Tinos-BoldItalic.ttf"))
 pdfmetrics.registerFontFamily("Serif", normal="Serif", bold="Serif-B", italic="Serif-I", boldItalic="Serif-BI")
 
-# ---------------------------------------------------------------- proposer details (fill these in)
+# ---------------------------------------------------------------- proposer details
 P = {
-    "org": "[Name of proposing organisation]",
-    "pi": "[Name, designation and organisation of Principal Investigator]",
-    "copi": "[Name, designation and organisation of Co-Principal Investigator]",
-    "experience": "[Add three to five lines describing the team's relevant experience: earlier projects, "
-                  "publications, systems built, and any prior work with government departments.]",
-    "dept": "[Nodal department]",
-    "date": "[Month Year]",
+    "org": "Generx Solutions Pvt. Ltd., Dehradun, Uttarakhand",
+    "pi": "Pragyananda Sahoo, Co-Founder &amp; Chief Technology Officer, Generx Solutions Pvt. Ltd.",
+    "copi1": "Vishnu Tripathi, Founder &amp; Chief Executive Officer, Generx Solutions Pvt. Ltd.",
+    "copi2": "Prof. (Dr.) Neel Mani, Professor, Department of Computer Science &amp; Engineering, "
+             "Swami Rama Himalayan University (SRHU), Dehradun",
+    "experience": "The PI and the first Co-PI hold Master's degrees in Computer Applications (Data Science) and work "
+                  "in artificial intelligence, machine learning, explainable AI and predictive modelling at Generx "
+                  "Solutions, a Dehradun technology startup. Prof. (Dr.) Neel Mani (PhD, Dublin City University; "
+                  "post-doctoral research, University College Dublin) is with the Center for Artificial Intelligence "
+                  "Research at SRHU and has 22 years of research experience in machine and deep learning, generative AI, "
+                  "adaptive computing and natural language processing. Glaciology and hydrology expertise will be drawn "
+                  "from the institutions listed in Section 14.2 for review and validation.",
+    "dept": "Uttarakhand State Council for Science and Technology (UCOST)",
+    "date": "December 2026",
 }
 
 def ph(s):
     """Placeholder text, shown in dark red so it is easy to find and replace."""
     return f'<font color="#A1262B">{s}</font>'
 
-BUDGET_TOTAL = 980000
+BUDGET_TOTAL = 1280000
 
 def inr(n):
     s = str(int(n))
@@ -205,7 +212,7 @@ def on_cover(canvas, doc):
 
 doc = BaseDocTemplate(OUT, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=2 * cm,
                       bottomMargin=2.2 * cm, title="Digital Twin of the Himalayas: A Climate Governor",
-                      author=P["org"], subject="Phase-1 pilot proposal")
+                      author="Generx Solutions Pvt. Ltd.", subject="Phase-1 pilot proposal")
 frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")
 doc.addPageTemplates([PageTemplate(id="cover", frames=[frame], onPage=on_cover),
                       PageTemplate(id="body", frames=[frame], onPage=on_page)])
@@ -224,19 +231,20 @@ S.append(p("An AI-Powered Climate Intelligence and Environmental Monitoring Plat
 S.append(Spacer(1, 1.4 * cm))
 cover_rows = [
     ["PROJECT PROPOSAL", "PHASE-1 PILOT / PROOF OF CONCEPT"],
-    ["Submitted to", f"Government of Uttarakhand \u2014 {ph(P['dept'])}"],
-    ["Proposed by", ph(P["org"])],
-    ["Principal Investigator", ph(P["pi"])],
-    ["Co-Principal Investigator", ph(P["copi"])],
+    ["Submitted to", f"Government of Uttarakhand \u2014 {P['dept']}"],
+    ["Proposed by", P["org"]],
+    ["Principal Investigator", P["pi"]],
+    ["Co-Principal Investigator", P["copi1"]],
+    ["Co-Principal Investigator", P["copi2"]],
     ["Pilot region", "Gangotri\u2013Bhagirathi Basin, Uttarkashi District, Uttarakhand"],
-    ["Duration", "6 months"],
-    ["Budget requested", "<b>\u20b99,80,000 (\u20b99.8 lakh)</b>"],
+    ["Duration", "24 months (2 years)"],
+    ["Budget requested", "<b>\u20b912,80,000 (\u20b912.8 lakh)</b>"],
     ["Project type", "Research, development and proof of concept"],
-    ["Date", ph(P["date"])],
+    ["Date", P["date"]],
 ]
 S.append(table(cover_rows, [0.32, 0.68]))
 S.append(Spacer(1, 1.2 * cm))
-S.append(p("This proposal requests support for a focused six-month pilot. Final scope and implementation are subject to "
+S.append(p("This proposal requests support for a focused two-year pilot. Final scope and implementation are subject to "
            "data access, scientific review and government approval.", ParagraphStyle("cn", parent=note, alignment=TA_CENTER)))
 S.append(PageBreak())
 
@@ -246,7 +254,7 @@ S.append(p("Uttarakhand's glaciers, snow, rivers and mountain communities are ch
            "Hindu Kush Himalaya has accelerated, glacier lakes in Uttarakhand are growing, and the state is projected to warm "
            "further this century [1][2][3]. Information about these changes is spread across many departments, portals and "
            "research institutions, in different formats and at different scales."))
-S.append(p("This proposal requests <b>\u20b99,80,000</b> for a <b>six-month pilot</b> to build <b>Digital Twin of the Himalayas: "
+S.append(p("This proposal requests <b>\u20b912,80,000</b> for a <b>two-year pilot</b> to build <b>Digital Twin of the Himalayas: "
            "A Climate Governor</b> for one basin, the <b>Gangotri\u2013Bhagirathi Basin</b>. The pilot will bring satellite "
            "imagery, climate records, river data and a small number of field sensors into one platform, analyse them with "
            "established scientific methods and AI, and present the results on an interactive map-based dashboard."))
@@ -254,11 +262,14 @@ S.append(p("The pilot has four components:"))
 S.append(numbered([
     "<b>Glacier and snow-cover monitoring</b> \u2014 maps of glacier boundaries and seasonal snow cover from 2000 to 2025.",
     "<b>Climate intelligence</b> \u2014 temperature and rainfall trends and anomalies by elevation.",
-    "<b>River and water-resource intelligence</b> \u2014 available river records and three to four field sensors in one platform.",
+    "<b>River and water-resource intelligence</b> \u2014 available river records and three field sensors in one platform.",
     "<b>Integrated Digital Twin with climate scenarios</b> \u2014 a dashboard that also shows how snow and ice melt may change "
     "if temperature rises by 1.0, 1.5 or 2.0 \u00b0C, using a named and validated melt model (Section 7.2).",
 ]))
-S.append(p("At the end of six months the Government will receive a working prototype, a validated set of maps and indicators, "
+S.append(p("The two-year period covers two high-altitude field seasons (May\u2013October), so the river sensors and the melt model "
+           "can be checked against two years of field data rather than one. A working demonstration will be shown at Month 6 and "
+           "a mid-term review held at Month 12."))
+S.append(p("At the end of two years the Government will receive a working prototype, a validated set of maps and indicators, "
            "a validation report that states accuracy and limitations, training for department staff, all source code and data, "
            "and a costed plan for Phase 2."))
 S.append(p("<b>What the pilot will not do:</b> it will not issue disaster warnings, forecast floods or landslides, measure "
@@ -319,7 +330,7 @@ obj = [
     ["O1", "Build a documented geospatial data foundation for the pilot basin.", "Dataset register with at least 15 datasets, each recording source, resolution, coverage, licence and quality."],
     ["O2", "Map changes in glacier boundaries and seasonal snow cover.", "Glacier outlines for at least three time points; snow-cover series 2000\u20132025; accuracy reported against reference data."],
     ["O3", "Analyse temperature and rainfall trends and anomalies.", "Trend and anomaly report for 1981\u20132025 by elevation band, with statistical significance stated."],
-    ["O4", "Integrate river and water-resource information.", "Available gauge records in the platform; three to four field sensors installed where access permits."],
+    ["O4", "Integrate river and water-resource information.", "Available gauge records in the platform; three field sensors installed where access permits."],
     ["O5", "Demonstrate conditional climate scenarios.", "Calibrated melt model; nine scenario combinations with uncertainty ranges."],
     ["O6", "Deliver an interactive Digital Twin prototype.", "Web dashboard with at least 10 data layers, historical comparison, scenario viewer and role-based access."],
     ["O7", "Validate outputs and hand over to Government.", "Expert-reviewed validation report; staff training; code, data and documentation handed to the nodal department."],
@@ -388,7 +399,7 @@ S += component("6.3 River and Water-Resource Intelligence",
     "Bring available river and water information into the same platform as the glacier and climate data.",
     ["Request river-level and discharge records from the Central Water Commission and India-WRIS.",
      "Map rivers, tributaries, glacier lakes and catchments from existing GIS layers and satellite imagery.",
-     "Install three to four low-cost water-level and temperature loggers at accessible sites, subject to permission and the "
+     "Install three low-cost water-level and temperature loggers at accessible sites, subject to permission and the "
      "field season.",
      "Relate river records to snow cover and temperature over the same period."],
     ["River, lake and catchment GIS layers.",
@@ -519,55 +530,55 @@ S.append(p("All software is open source, so the Government will not pay licence 
 # ---------------------------------------------------------------- 11 Timeline
 S.append(p("11. Implementation Timeline", h1))
 acts = [
-    ("Confirm pilot boundary, requirements and data-access requests", [1]),
+    ("Confirm pilot boundary, data-access requests; recruit project staff", [1]),
     ("Build dataset register and acquire data", [1, 2]),
     ("Database and automated data pipelines", [2, 3]),
     ("Glacier and snow-cover analysis", [2, 3, 4]),
     ("Climate trend and anomaly analysis", [2, 3]),
-    ("River data integration and field sensors", [2, 3, 4, 5]),
-    ("Degree-day melt model and scenarios", [3, 4, 5]),
-    ("Digital Twin dashboard development", [3, 4, 5]),
-    ("Minimum demonstration to the nodal department", [3]),
-    ("Validation and expert review", [5, 6]),
-    ("Staff training, handover and final report", [6]),
+    ("River data integration and field sensors (two field seasons)", [3, 4, 5, 6]),
+    ("Degree-day melt model calibration and scenarios", [4, 5, 6]),
+    ("Digital Twin dashboard development", [2, 3, 4, 5, 6, 7]),
+    ("Minimum demonstration to the nodal department (Month 6)", [2]),
+    ("Mid-term review (Month 12)", [4]),
+    ("Validation and expert review", [6, 7, 8]),
+    ("Staff training, handover and final report", [8]),
 ]
-g_rows = [["Activity"] + [f"M{m}" for m in range(1, 7)]]
+g_rows = [["Activity"] + [f"Q{q}" for q in range(1, 9)]]
 g_style = []
-for r, (name, months) in enumerate(acts, start=1):
-    g_rows.append([name] + ["" for _ in range(6)])
-    for m in months:
-        col = colors.HexColor("#C0841A") if "demonstration" in name.lower() and "Minimum" in name else TEAL
-        g_style.append(("BACKGROUND", (m, r), (m, r), col))
-gt = table(g_rows, [0.52] + [0.08] * 6, zebra=False, extra=g_style + [("ALIGN", (1, 0), (-1, 0), "CENTER")])
+for r, (name, quarters) in enumerate(acts, start=1):
+    g_rows.append([name] + ["" for _ in range(8)])
+    for q in quarters:
+        col = colors.HexColor("#C0841A") if name.startswith(("Minimum demonstration", "Mid-term review")) else TEAL
+        g_style.append(("BACKGROUND", (q, r), (q, r), col))
+gt = table(g_rows, [0.52] + [0.06] * 8, zebra=False, extra=g_style + [("ALIGN", (1, 0), (-1, 0), "CENTER")])
 S.append(gt)
 S.append(Spacer(1, 4))
-S.append(p("Shaded cells show when each activity takes place. The orange cell marks the early demonstration at the end of Month 3. "
-           "Field work at high altitude is usually possible only between about May and October; if the project starts outside "
-           "this season, sensor installation will be scheduled for the first available field window.", note))
+S.append(p("Each column is a quarter of three months (Q1 = Months 1\u20133). Shaded cells show when each activity takes place; "
+           "orange cells mark the demonstration at Month 6 and the mid-term review at Month 12. Field work at high altitude is "
+           "usually possible only between about May and October, so the two years include two field seasons; the exact quarters "
+           "depend on the start date.", note))
 S.append(p("Key milestones", h2))
 ms = [
     ["Month", "Milestone"],
-    ["1", "Approved pilot boundary, data plan and access requests submitted."],
-    ["2", "Dataset register complete; core datasets acquired."],
-    ["3", "Minimum demonstration: one glacier's change, one climate trend and one river layer shown on the map."],
-    ["4", "Glacier, snow and climate analyses complete with accuracy assessment."],
-    ["5", "Full prototype with scenario module; field sensor data integrated."],
-    ["6", "Validation report, staff training, handover of code and data, final report with Phase-2 plan."],
+    ["3", "Approved pilot boundary and data plan; access requests submitted; project staff in place."],
+    ["6", "Dataset register complete; core data acquired. Minimum demonstration: one glacier's change, one climate trend and one river layer shown on the map."],
+    ["12", "Glacier, snow and climate analyses complete with accuracy assessment; first field season's sensor data; mid-term review with the nodal department."],
+    ["18", "Melt model calibrated; scenario module working; second field season under way."],
+    ["21", "Full prototype with scenarios and both seasons' field data."],
+    ["24", "Validation report, staff training, handover of code and data, final report with Phase-2 plan."],
 ]
 S.append(table(ms, [0.12, 0.88]))
 
 # ---------------------------------------------------------------- 12 Budget
-S.append(p("12. Budget: \u20b99,80,000", h1))
+S.append(p("12. Budget: \u20b912,80,000", h1))
 bud = [
-    ("Project staff (to be recruited under the PI)", "Two project staff for 6 months, recruited and supervised by the PI: remote sensing and GIS (\u20b932,000 per month) and data and software (\u20b928,000 per month).", 360000),
-    ("Computing and cloud infrastructure", "GPU computing for model training, data storage, web hosting and backups for 6 months.", 120000),
-    ("Field instruments", "Three to four water-level and temperature loggers with mounting, data download equipment and telemetry where feasible.", 140000),
-    ("Field travel and validation surveys", "Two to three field visits to the basin: travel, accommodation, local support and permits.", 110000),
-    ("Data and software", "Chargeable datasets (for example IMD station data), software tools, domain and security certificate.", 60000),
-    ("Expert review and stakeholder workshop", "Honoraria for scientific reviewers and one consultation workshop with departments.", 60000),
-    ("Training, documentation and final demonstration", "Staff training session, reports and final demonstration event.", 40000),
-    ("Contingency", "About 5% of the total, for unforeseen costs.", 50000),
-    ("Institutional overhead", "About 4% of the total, where the proposing institution charges overhead.", 40000),
+    ("Project staff (to be recruited under the PI)", "One full-time Project Assistant / Technical Assistant for 24 months, recruited and supervised by the PI (\u20b930,000 per month).", 720000),
+    ("Computing equipment", "GPU workstation (64 GB RAM, 2 TB SSD) for AI model training and geospatial processing.", 100000),
+    ("Field instruments and accessories", "Three water-level and temperature loggers (\u20b925,000 each), a barometric reference logger (\u20b920,000), and stilling wells, housings, cables and mounting hardware (\u20b915,000).", 110000),
+    ("Consumables: cloud, data and software", "Cloud hosting and data storage (\u20b935,000), chargeable datasets such as IMD station data (\u20b915,000), software tools, domain and security certificate (\u20b910,000), and field consumables such as batteries and spares (\u20b920,000).", 80000),
+    ("Field travel and validation surveys", "Six field visits for sensor installation, maintenance and data download over two field seasons, four ground-truth surveys, project monitoring and scientific meetings.", 160000),
+    ("Training, workshops and demonstrations", "Two training sessions for department staff, the mid-term review and final stakeholder workshops, and demonstrations at Month 6 and at completion.", 60000),
+    ("Contingency", "About 4% of the total: minor unforeseen expenses, printing, report preparation and open-access publication charges.", 50000),
 ]
 assert sum(b[2] for b in bud) == BUDGET_TOTAL, sum(b[2] for b in bud)
 b_rows = [["No.", "Budget head", "Basis of estimate", "Amount (\u20b9)", "Share"]]
@@ -579,7 +590,7 @@ S.append(table(b_rows, [0.06, 0.24, 0.44, 0.15, 0.11],
 S.append(Spacer(1, 6))
 S.append(bullets([
     "These are planning estimates, not supplier quotations. Salary rates should be aligned with the proposing institution's norms.",
-    "Amounts are assumed to include applicable taxes. If the proposing organisation does not charge overhead, that amount will move to field validation.",
+    "Amounts are assumed to include applicable taxes. Year I: \u20b97,30,000 (including all equipment); Year II: \u20b95,50,000.",
     "Satellite imagery and most climate datasets are free, so the budget is spent mainly on people, computing and field validation.",
     "This budget is for a one-basin pilot. It is not sufficient for a statewide operational system; Phase 2 will be costed separately.",
 ]))
@@ -588,35 +599,37 @@ S.append(bullets([
 S.append(p("13. Deliverables and Performance Indicators", h1))
 dl = [
     ["No.", "Deliverable", "Indicator", "Month"],
-    ["D1", "Dataset register", "At least 15 datasets documented in full", "2"],
-    ["D2", "Basin geospatial database and pipelines", "Pipelines re-run end-to-end without manual steps", "3"],
-    ["D3", "Minimum demonstration", "Presented to the nodal department", "3"],
-    ["D4", "Snow-cover maps and 2000\u20132025 time series", "Accuracy reported against at least 300 reference points", "4"],
-    ["D5", "Glacier boundary change maps", "At least three time points; compared with published outlines", "4"],
-    ["D6", "Climate trend and anomaly report", "1981\u20132025, by elevation band, significance stated", "3"],
-    ["D7", "River and water-resource layers; field sensors", "Available gauge data integrated; three to four sensors where access permits", "5"],
-    ["D8", "Scenario module", "Calibrated model; nine scenario combinations with uncertainty ranges", "5"],
-    ["D9", "Interactive Digital Twin dashboard", "At least 10 layers, historical comparison, scenario viewer, role-based access", "5"],
-    ["D10", "Validation and uncertainty report", "Reviewed by at least two domain experts", "6"],
-    ["D11", "Training and handover", "One training session; code, data and documentation handed over", "6"],
-    ["D12", "Final report and Phase-2 plan", "Includes findings, limitations, costed expansion plan", "6"],
+    ["D1", "Dataset register", "At least 15 datasets documented in full", "4"],
+    ["D2", "Basin geospatial database and pipelines", "Pipelines re-run end-to-end without manual steps", "6"],
+    ["D3", "Minimum demonstration", "Presented to the nodal department", "6"],
+    ["D4", "Climate trend and anomaly report", "1981\u20132025, by elevation band, significance stated", "9"],
+    ["D5", "Snow-cover maps and 2000\u20132025 time series", "Accuracy reported against at least 300 reference points", "12"],
+    ["D6", "Glacier boundary change maps", "At least three time points; compared with published outlines", "12"],
+    ["D7", "Mid-term report", "Progress, first field-season data and revised work plan; reviewed with the nodal department", "12"],
+    ["D8", "River and water-resource layers; field sensors", "Available gauge data integrated; three sensors over two field seasons where access permits", "18"],
+    ["D9", "Scenario module", "Calibrated model; nine scenario combinations with uncertainty ranges", "18"],
+    ["D10", "Interactive Digital Twin dashboard", "At least 10 layers, historical comparison, scenario viewer, role-based access", "21"],
+    ["D11", "Validation and uncertainty report", "Reviewed by at least two domain experts", "24"],
+    ["D12", "Training and handover", "Training sessions; code, data and documentation handed over", "24"],
+    ["D13", "Final report and Phase-2 plan", "Includes findings, limitations, costed expansion plan", "24"],
 ]
 S.append(table(dl, [0.07, 0.37, 0.46, 0.10]))
 S.append(Spacer(1, 6))
 S.append(p("No accuracy figure is promised before models are built and tested. Targets will be agreed with the nodal department "
-           "after baseline testing in Month 3, and all results \u2014 including weak ones \u2014 will be reported.", note))
+           "after baseline testing in Month 6, and all results \u2014 including weak ones \u2014 will be reported.", note))
 
 # ---------------------------------------------------------------- 14 Team and collaboration
 S.append(p("14. Proposing Team and Institutional Collaboration", h1))
 S.append(p("14.1 Proposing team", h2))
 team = [
     ["Role", "Name", "Responsibility"],
-    ["Principal Investigator (PI)", ph(P["pi"]), "Overall responsibility, scientific direction, glacier and climate analysis, field validation, reporting to Government."],
-    ["Co-Principal Investigator (Co-PI)", ph(P["copi"]), "Data pipelines, AI models, scenario module, Digital Twin platform and handover."],
+    ["Principal Investigator (PI)", P["pi"], "Overall responsibility and reporting to Government; AI models and scenario module; field validation."],
+    ["Co-Principal Investigator (Co-PI)", P["copi1"], "Data pipelines, Digital Twin platform and dashboard, project administration and handover."],
+    ["Co-Principal Investigator (Co-PI)", P["copi2"], "Scientific guidance on AI methods, model validation and review, academic collaboration and training."],
 ]
 S.append(table(team, [0.33, 0.30, 0.37]))
 S.append(Spacer(1, 6))
-S.append(p(f"<b>Relevant experience:</b> {ph(P['experience'])}"))
+S.append(p(f"<b>Relevant experience:</b> {P['experience']}"))
 S.append(p("14.2 Proposed institutional collaboration", h2))
 S.append(p("The organisations below may be approached for data, guidance or review. Listing them does not mean that a partnership "
            "or approval has been agreed. Letters of support will be sought before final submission where possible."))
@@ -642,7 +655,7 @@ risks = [
     ["Cloud cover and debris-covered ice reduce mapping accuracy", "Medium", "Use multi-date image composites; manual checks; report accuracy separately for debris-covered areas."],
     ["Coarse climate data do not match local conditions", "High", "Compare with station data; report bias; present results by elevation band, not by village."],
     ["Model results are uncertain or misinterpreted", "Medium", "Show uncertainty ranges and limitations with every output; expert review before release."],
-    ["Staff turnover in a short project", "Low", "Version-controlled code and documentation from day one."],
+    ["Staff turnover over two years", "Medium", "Version-controlled code and documentation from day one; the PI and Co-PI can cover a handover period."],
     ["Security of restricted data", "Low", "Role-based access, encryption in transit, audit logs, compliance with government data policy."],
 ]
 S.append(table(risks, [0.36, 0.13, 0.51]))
@@ -676,21 +689,21 @@ S.append(bullets([
 # ---------------------------------------------------------------- 18 Support
 S.append(p("18. Support Requested from the Government", h1))
 S.append(numbered([
-    "Approval in principle for a six-month pilot in the Gangotri\u2013Bhagirathi Basin.",
-    "Sanction of <b>\u20b99,80,000</b>, subject to applicable government procedures.",
+    "Approval in principle for a two-year pilot in the Gangotri\u2013Bhagirathi Basin.",
+    "Sanction of <b>\u20b912,80,000</b>, subject to applicable government procedures.",
     "Nomination of a nodal department and officer for coordination and review.",
     "Letters facilitating data access from USAC, CWC, IMD and other relevant agencies.",
     "Permission for field visits and small sensor installations, including within Gangotri National Park.",
     "Agreement on where the platform will be hosted after the pilot.",
-    "A review meeting at the end of Month 3 (minimum demonstration) and Month 6 (final evaluation).",
+    "Review meetings at Month 6 (minimum demonstration), Month 12 (mid-term review) and Month 24 (final evaluation).",
 ]))
 
 # ---------------------------------------------------------------- 19 Conclusion
 S.append(p("19. Conclusion", h1))
 S.append(p("Glacier loss is accelerating across the Himalaya, glacier lakes in Uttarakhand are growing, and further warming is "
            "projected. The information needed to understand these changes exists, but it is scattered and rarely linked. "
-           "<b>Digital Twin of the Himalayas: A Climate Governor</b> proposes a practical first step: a six-month, "
-           "<b>\u20b99.8 lakh</b> pilot that links glacier, climate and river information for the Gangotri\u2013Bhagirathi "
+           "<b>Digital Twin of the Himalayas: A Climate Governor</b> proposes a practical first step: a two-year, "
+           "<b>\u20b912.8 lakh</b> pilot that links glacier, climate and river information for the Gangotri\u2013Bhagirathi "
            "Basin, tests warming scenarios with a validated model, states the accuracy of every result and hands a working "
            "platform to the Government. Its results will show whether, and how, the approach should be extended across Uttarakhand."))
 

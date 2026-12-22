@@ -46,10 +46,7 @@ function layout(name, bg, dark) {
     title: name,
     background: { color: bg },
     objects: [
-      { placeholder: { options: { name: "eyebrow", type: "body", x: X, y: 0.62, w: W, h: 0.36,
-          fontFace: BODY, fontSize: 12, bold: true, charSpacing: 2, color: dark ? MINT : TEAL, align: "left", valign: "top", margin: 0 },
-        text: "SECTION" } },
-      { placeholder: { options: { name: "title", type: "title", x: X, y: 0.98, w: W, h: 0.9,
+      { placeholder: { options: { name: "title", type: "title", x: X, y: 0.8, w: W, h: 0.9,
           fontFace: HEAD, fontSize: 32, bold: true, color: dark ? PAPER : NAVY, align: "left", valign: "top", margin: 0 },
         text: "Slide title" } },
     ],
@@ -70,7 +67,6 @@ const notesFor = (id) => {
 };
 function slide(master, id, eyebrow, title, section) {
   const s = pres.addSlide({ masterName: master, sectionTitle: section });
-  s.addText(eyebrow.toUpperCase(), { placeholder: "eyebrow" });
   s.addText(title, { placeholder: "title" });
   s.addNotes(notesFor(id));
   return s;
@@ -110,14 +106,14 @@ async function build() {
     tx(s, "An AI-powered climate intelligence platform for Uttarakhand, starting with a focused Phase-1 pilot.",
       { x: X, y: 3.72, w: 5.2, h: 0.9, fontSize: 16, color: SOFT_DARK });
     s.addShape(pres.shapes.LINE, { x: X, y: 5.0, w: 5.3, h: 0, line: { color: "3A5272", width: 1 }, objectName: "Facts rule" });
-    const facts = [["PILOT BASIN", "Gangotri–Bhagirathi", 2.6], ["DURATION", "6 months", 1.15], ["BUDGET", "₹9.8 lakh", 1.3]];
+    const facts = [["PILOT BASIN", "Gangotri–Bhagirathi", 2.6], ["DURATION", "2 years", 1.0], ["BUDGET", "₹12.8 lakh", 1.45]];
     let fx = X;
     for (const [k, v, w] of facts) {
       tx(s, k, { x: fx, y: 5.18, w, h: 0.3, fontSize: 11, bold: true, charSpacing: 1.5, color: MINT });
       tx(s, rupee(v, { fontFace: HEAD, fontSize: 18, bold: true, color: PAPER }), { x: fx, y: 5.48, w, h: 0.45 });
       fx += w + 0.12;
     }
-    tx(s, "Proposed by [Name of proposing organisation] · [Month Year]", { x: X, y: 6.2, w: 5.4, h: 0.32, fontSize: 12, color: SOFT_DARK });
+    tx(s, "Proposed by Generx Solutions Pvt. Ltd., Dehradun · December 2026", { x: X, y: 6.2, w: 5.4, h: 0.32, fontSize: 12, color: SOFT_DARK });
     tx(s, "Bhagirathi peaks. Photo: schwiki, CC BY-SA 4.0", { x: X, y: FOOT_Y, w: 5.4, h: 0.32, fontSize: 10, color: "9FB2C6" });
     s.addNotes(notesFor("cover"));
   }
@@ -218,7 +214,6 @@ async function build() {
   // 6 Live model ----------------------------------------------------------------
   {
     const s = pres.addSlide({ masterName: "Content dark", sectionTitle: S2 });
-    s.addText("LIVE MODEL", { placeholder: "eyebrow" });
     s.addText("Turn the glacier yourself", { placeholder: "title" });
     const iw = 8.85, ih = iw * 835 / 1720, ix = (13.333 - iw) / 2;
     s.addImage({ path: IMG("live_model.png"), x: ix, y: 1.95, w: iw, h: ih, hyperlink: { url: LIVE_URL, tooltip: "Open the live 3D model" },
@@ -242,7 +237,7 @@ async function build() {
     const comps = [
       ["1 · Glacier and snow", "Glacier outlines and snow-cover maps from 2000 to 2025."],
       ["2 · Climate", "Temperature and rainfall trends by elevation, 1981–2025."],
-      ["3 · River and water", "Available river records plus three to four field sensors."],
+      ["3 · River and water", "Available river records plus three field sensors."],
       ["4 · Digital twin", "An interactive map dashboard with warming scenarios."],
     ];
     const cw = (6.95 - 0.3) / 2, ch = 1.6;
@@ -301,34 +296,32 @@ async function build() {
   // 10 Timeline ---------------------------------------------------------------
   pres.addSection({ title: S3 });
   {
-    const s = slide("Content", "timeline", "Plan", "Six months, with a working demonstration by Month 3", S3);
-    const months = [
-      ["Month 1", "", "Pilot boundary, data plan and data-access requests."],
-      ["Month 2", "", "Dataset register complete; core data acquired."],
-      ["Month 3", "Demonstration", "First working demo: one glacier’s change, one climate trend, one river layer."],
-      ["Month 4", "", "Glacier, snow and climate results, with accuracy checked."],
-      ["Month 5", "", "Full prototype with scenarios; field sensor data added."],
-      ["Month 6", "Handover", "Validation report, staff training, handover and final report."],
+    const s = slide("Content", "timeline", "Plan", "Two years, with a working demonstration by Month 6", S3);
+    const periods = [
+      ["Months 1–6", "Demonstration at Month 6", "Data plan, access requests and staff in place; core data acquired; first working demo of one glacier, one climate trend and one river layer."],
+      ["Months 7–12", "Mid-term review", "Glacier, snow and climate results with accuracy checked; field sensors installed in the first field season."],
+      ["Months 13–18", "", "Melt model calibrated and the nine scenarios run; a second field season of sensor data."],
+      ["Months 19–24", "Handover", "Full prototype validated; staff training, handover and final report with a Phase-2 plan."],
     ];
-    const gap = 0.25, mw = (W - gap * 5) / 6;
-    months.forEach(([m, tag, what], i) => {
+    const gap = 0.4, mw = (W - gap * 3) / 4;
+    periods.forEach(([m, tag, what], i) => {
       const x = X + i * (mw + gap);
       s.addShape(pres.shapes.LINE, { x, y: 2.05, w: mw, h: 0, line: { color: tag ? TEAL : RULE, width: 4.5 }, objectName: `${m} rule` });
-      tx(s, m, { x, y: 2.2, w: mw, h: 0.42, fontFace: HEAD, fontSize: 20, bold: true, color: NAVY });
-      if (tag) tx(s, tag, { x, y: 2.64, w: mw, h: 0.3, fontSize: 12, bold: true, color: TEAL });
-      tx(s, what, { x, y: 3.0, w: mw, h: 2.3, fontSize: 16, color: GREY, lineSpacingMultiple: 1.05 });
+      tx(s, m, { x, y: 2.2, w: mw, h: 0.45, fontFace: HEAD, fontSize: 22, bold: true, color: NAVY });
+      if (tag) tx(s, tag, { x, y: 2.68, w: mw, h: 0.3, fontSize: 13, bold: true, color: TEAL });
+      tx(s, what, { x, y: 3.08, w: mw, h: 2.2, fontSize: 16, color: GREY, lineSpacingMultiple: 1.05 });
     });
-    tx(s, "Review meetings with the nodal department at Month 3 and Month 6. High-altitude field work is planned for the May–October season.",
-      { x: X, y: 5.5, w: W, h: 0.85, fontSize: 16, color: GREY });
+    tx(s, "Review meetings with the nodal department at Months 6, 12 and 24. The two years cover two high-altitude field seasons (May–October).",
+      { x: X, y: 5.6, w: W, h: 0.85, fontSize: 16, color: GREY });
   }
 
   // 11 Budget: native chart ---------------------------------------------------------
   {
-    const s = slide("Content tint", "budget", "Cost", "₹9.8 lakh, spent mainly on people and field work", S3);
+    const s = slide("Content tint", "budget", "Cost", "₹12.8 lakh over two years, mainly people and field work", S3);
     const lines = [
-      ["Project staff (2, under the PI)", 360000], ["Field instruments", 140000], ["Computing and cloud", 120000],
-      ["Field travel and validation", 110000], ["Data and software", 60000], ["Expert review and workshop", 60000],
-      ["Contingency", 50000], ["Training and documentation", 40000], ["Institutional overhead", 40000],
+      ["Project staff (1, under the PI)", 720000], ["Field travel and validation", 160000], ["Field instruments", 110000],
+      ["Computing equipment", 100000], ["Cloud, data and software", 80000], ["Training and workshops", 60000],
+      ["Contingency", 50000],
     ];
     s.addChart(pres.charts.BAR, [{ name: "Amount (₹)", labels: lines.map((l) => l[0]), values: lines.map((l) => l[1]) }], {
       x: X - 0.1, y: 1.85, w: W + 0.1, h: 4.05, barDir: "bar", catAxisOrientation: "maxMin", barGapWidthPct: 45,
@@ -336,12 +329,12 @@ async function build() {
       showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '[>=100000]"₹"##\\,##\\,##0;"₹"##,##0', dataLabelFontSize: 14,
       dataLabelColor: HEX.dk2, dataLabelFontBold: true, dataLabelFontFace: "+mn-lt",
       catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 14, catAxisLabelFontFace: "+mn-lt", catAxisLineShow: false,
-      valAxisHidden: true, valAxisMaxVal: 430000, valAxisMinVal: 0, valGridLine: { style: "none" }, catGridLine: { style: "none" },
+      valAxisHidden: true, valAxisMaxVal: 860000, valAxisMinVal: 0, valGridLine: { style: "none" }, catGridLine: { style: "none" },
       altText: "Bar chart of the budget lines", objectName: "Budget chart",
     });
     s.addShape(pres.shapes.LINE, { x: X, y: 5.98, w: W, h: 0, line: { color: RULE, width: 1 }, objectName: "Total rule" });
     tx(s, "Total", { x: X, y: 6.12, w: 1.2, h: 0.5, fontSize: 16, bold: true, color: INK, valign: "middle" });
-    tx(s, "₹9,80,000", { x: 2.1, y: 6.08, w: 2.5, h: 0.58, fontSize: 28, bold: true, color: NAVY, valign: "middle", objectName: "Total amount" });
+    tx(s, "₹12,80,000", { x: 2.1, y: 6.08, w: 2.5, h: 0.58, fontSize: 28, bold: true, color: NAVY, valign: "middle", objectName: "Total amount" });
     tx(s, "Satellite imagery and most climate data are free, so no money is spent on buying data.",
       { x: 4.75, y: 6.12, w: 6.6, h: 0.5, fontSize: 12, color: GREY, valign: "middle" });
   }
@@ -369,10 +362,10 @@ async function build() {
 
   // 13 Ask --------------------------------------------------------------------
   {
-    const s = slide("Content dark", "ask", "Our request", "Approve a six-month, ₹9.8 lakh pilot", S4);
+    const s = slide("Content dark", "ask", "Our request", "Approve a two-year, ₹12.8 lakh pilot", S4);
     const asks = [
       "Approval in principle for the pilot in the Gangotri–Bhagirathi Basin",
-      "Sanction of ₹9,80,000, subject to government procedures",
+      "Sanction of ₹12,80,000, subject to government procedures",
       "A nodal department and officer for coordination and review",
       "Letters for data access from USAC, CWC, IMD and other agencies",
       "Permission for field visits and small sensors, including in Gangotri National Park",
@@ -383,8 +376,8 @@ async function build() {
         fontFace: BODY, fontSize: 16, bold: true, color: PAPER, align: "center", valign: "middle", margin: 0, objectName: `Request ${i + 1} number` });
       tx(s, t, { x: X + 0.75, y: y - 0.02, w: 10.6, h: 0.54, fontSize: 19, color: "E2EAF1", valign: "middle" });
     });
-    tx(s, "PI: [Name, designation] · Co-PI: [Name, designation] · [Name of proposing organisation]",
-      { x: X, y: 6.15, w: 10.4, h: 0.36, fontSize: 13, color: SOFT_DARK });
+    tx(s, "PI: Pragyananda Sahoo, Co-Founder & CTO, Generx Solutions Pvt. Ltd.\nCo-PIs: Vishnu Tripathi, Founder & CEO, Generx Solutions · Prof. (Dr.) Neel Mani, Professor, SRHU, Dehradun",
+      { x: X, y: 6.0, w: 11.4, h: 0.62, fontSize: 13, color: SOFT_DARK });
   }
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });

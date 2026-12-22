@@ -116,6 +116,7 @@ section.dark .body { color: #C9D6E2; }
 
 /* Timeline */
 .months { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; gap: 24px; }
+.months.four { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 48px; }
 .month { border-top: 6px solid #C9D3DD; padding-top: 24px; }
 .month.key { border-top-color: #1D6F7A; }
 .month .m { font-family: 'EB Garamond', Georgia, serif; font-size: 40px; font-weight: 600; color: #1F3A5F; margin: 0 0 12px; }

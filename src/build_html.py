@@ -254,14 +254,14 @@ footer{{border-top:1px solid var(--line);padding:22px 20px 40px;text-align:cente
    <h1>Digital Twin of the Himalayas: A Climate Governor</h1>
   </div>
   <div class="facts">
-   <p class="lead">A six-month pilot that links glacier, climate and river data for the Gangotri–Bhagirathi Basin into one working digital model, tests warming scenarios with a validated melt model and hands the platform to the Government.</p>
+   <p class="lead">A two-year pilot that links glacier, climate and river data for the Gangotri–Bhagirathi Basin into one working digital model, tests warming scenarios with a validated melt model and hands the platform to the Government.</p>
    <div class="figs">
-    <div><b>₹9.8 lakh</b><span>requested (₹9,80,000)</span></div>
-    <div><b>6 months</b><span>working demonstration in Month 3</span></div>
+    <div><b>₹12.8 lakh</b><span>requested (₹12,80,000)</span></div>
+    <div><b>2 years</b><span>first demo at Month 6</span></div>
     <div><b>1 basin</b><span>Gangotri–Bhagirathi, Uttarkashi</span></div>
     <div><b>9 scenarios</b><span>warming of +1, +1.5 and +2 °C with three rainfall changes</span></div>
    </div>
-   <p class="ask"><strong>Decision sought:</strong> approval in principle and sanction of ₹9,80,000, a nodal officer, and letters for data access. <a href="#support-requested" style="color:#9fd6db">All seven requests</a>.</p>
+   <p class="ask"><strong>Decision sought:</strong> approval in principle and sanction of ₹12,80,000, a nodal officer, and letters for data access. <a href="#support-requested" style="color:#9fd6db">All seven requests</a>.</p>
   </div>
   <div class="viz" id="twin3d">
    <div id="model" role="img" aria-label="Interactive 3D model of Gangotri Glacier and the upper Bhagirathi valley. Drag to rotate, scroll or pinch to zoom.">
@@ -284,7 +284,7 @@ footer{{border-top:1px solid var(--line);padding:22px 20px 40px;text-align:cente
 <main>
 <section id="glance">
 <dl class="glance">{glance}</dl>
-<p class="disc">This proposal requests support for a focused six-month pilot. Final scope and implementation are subject to data access, scientific review and government approval. Items in red are still to be filled in.</p>
+<p class="disc">This proposal requests support for a focused two-year pilot. Final scope and implementation are subject to data access, scientific review and government approval. Items in red are still to be filled in.</p>
 </section>
 {''.join(body)}
 </main>
