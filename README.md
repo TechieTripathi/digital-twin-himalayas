@@ -13,6 +13,7 @@ The `site/` folder is a finished static website. It needs no server code and no 
 | `site/slides/` | The presentation (13 slides). Arrow keys or swipe to move, **N** for speaker notes, **F** for full screen |
 | `site/downloads/proposal.pdf` | The proposal as PDF |
 | `site/downloads/proposal.docx` | The proposal as a Word file |
+| `site/downloads/presentation.pptx` | The presentation as an editable PowerPoint file, with speaker notes |
 
 ## Preview locally
 
@@ -61,7 +62,7 @@ Netlify, Vercel, S3 and nginx all work the same way: serve the `site/` folder as
 
 ```bash
 pip install -r src/requirements.txt    # reportlab, pillow
-./build.sh                              # needs Python 3 and Node 18+; installs the docx package on first run
+./build.sh                              # needs Python 3 and Node 18+; installs the Node packages on first run
 ```
 
 `build.sh` regenerates everything in `site/` from `src/`:
@@ -72,6 +73,7 @@ pip install -r src/requirements.txt    # reportlab, pillow
 | `src/build_docx.js` | Word file, from the JSON export |
 | `src/build_html.py` | `index.html` and `3d.html`, from the JSON export |
 | `src/build_slides.py` | The presentation, from the slide files in `src/deck/` |
+| `src/build_pptx.js` | The PowerPoint file (uses `src/apply_theme.js` for the theme colours) |
 | `src/model/` | The 3D viewer (`model.js`) and its data, copied as is |
 
 The proposal text lives in one place, `src/build_proposal.py`, so the PDF, Word file and web page always match.
@@ -81,6 +83,11 @@ The proposal text lives in one place, `src/build_proposal.py`, so the PDF, Word 
 `src/deck/` holds the slides: `deck.json` (title, slide order, fonts), `deck.css` (shared styles) and one
 HTML file per slide in `slides/`, with pictures in `img/`. Each slide is drawn on a 1920 × 1080 canvas and
 scaled to the window. Edit a slide file and rebuild. The live-model slide loads `3d.html` in a frame.
+
+The PowerPoint file is drawn by `src/build_pptx.js`, which repeats the slide text and reads the speaker notes
+from each slide's `<aside>`, so after changing wording in a slide file, change it in `build_pptx.js` too.
+PowerPoint cannot run the 3D model, so slide 6 shows a screenshot (`src/deck/img/live_model.png`) with a
+button that opens the live model; set `LIVE_URL` when building to point it at your own deployment.
 
 ### The 3D model data
 

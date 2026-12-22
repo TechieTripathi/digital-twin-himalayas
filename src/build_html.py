@@ -135,7 +135,8 @@ else:
                '<script src="model.js"></script>')
 if os.environ.get("DOWNLOADS"):
     FOOT = ('Download the <a href="downloads/proposal.pdf">PDF</a> or the <a href="downloads/proposal.docx">Word file</a>, '
-            'or open the <a href="slides/">presentation</a>.')
+            'or open the <a href="slides/">presentation</a> '
+            '(also as <a href="downloads/presentation.pptx">PowerPoint</a>).')
 else:
     FOOT = "Also available as PDF and Word."
 

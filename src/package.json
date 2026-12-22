@@ -1,8 +1,10 @@
 {
   "name": "digital-twin-himalayas-build",
   "private": true,
-  "description": "Builds the Word version of the proposal (build_docx.js).",
+  "description": "Builds the Word version of the proposal (build_docx.js) and the PowerPoint file (build_pptx.js).",
   "dependencies": {
-    "docx": "9.19.0"
+    "docx": "9.19.0",
+    "pptxgenjs": "^3.12.0",
+    "sharp": "^0.35.6"
   }
 }
